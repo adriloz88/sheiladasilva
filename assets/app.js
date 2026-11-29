@@ -83,6 +83,15 @@ const linkBtn = p => p.link ? `<a class="btn ext-btn" href="${esc(p.link.url)}" 
   const u = PROJECTS.find(p => p.id === "upcycle");
   if (u) u.awards = ["Anthem Awards 2024 — Honoree, Sustainability, Environment & Climate", "Shorty Impact Awards — Finalist, Environment & Sustainability"]; }
 
+/* FANDEMONIUM (Live Nation) — placed right after Fascinating Fails */
+{ const at = PROJECTS.findIndex(p => p.id === "fascinatingfails");
+  const fan = {id:"fandemonium", cat:"digital", title:"FANDEMONIUM", kind:"Live Nation Doc Series", role:"Finishing Editor / Post Coordinator",
+    thumb:"https://i.ytimg.com/vi/Q8jYopc-wvE/hqdefault.jpg",
+    videos:[{type:"yt", id:"Q8jYopc-wvE", label:"The Passion of Guns N' Roses Fans in Brazil"}],
+    facts:{Network:"Live Nation", Format:"Docu-style · Music"},
+    desc:["A Live Nation doc series about music's most devoted fans. This episode follows the passion of Guns N' Roses fans in Brazil."]};
+  if (!PROJECTS.some(p => p.id === "fandemonium")) PROJECTS.splice(at >= 0 ? at + 1 : PROJECTS.length, 0, fan); }
+
 /* recognition banner */
 const AWARDS = [
   {org:"Chelsea Film Festival", result:"Nominee", cat:"Best Short Film · 2025", work:"The Sleepless Club", sub:"Dir. Guillermo Arcaya", href:"scripted.html#sleepless"},
