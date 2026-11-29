@@ -113,7 +113,7 @@ const linkBtn = p => (p.links || (p.link ? [p.link] : [])).map(l => `<a class="b
     PROJECTS.splice(i, 1, fuse, creators);
   } }
 
-/* Plant Medicine (Gaia) — last in Unscripted TV */
+/* Plant Medicine (Gaia) — third in Unscripted TV, after Upcycle Nation */
 if (!PROJECTS.some(p => p.id === "plantmedicine")) {
   const pm = {id:"plantmedicine", cat:"unscripted", title:"Plant Medicine", kind:"Docuseries", role:"Assistant Editor",
     thumb:"https://i.ytimg.com/vi/ANS8pStjTtg/hqdefault.jpg",
@@ -121,7 +121,7 @@ if (!PROJECTS.some(p => p.id === "plantmedicine")) {
     facts:{Network:"Gaia · Prime Video", Format:"Docuseries", Season:"1 season · 6 episodes"},
     desc:["Seven strangers head into the Costa Rican jungle to confront buried wounds through an ancient Amazonian ceremony, guided by experienced healers and clinical director Dr. Jeff McNairy. Will ceremony lead to rebirth?"],
     links:[{label:"Watch on Gaia", url:"https://www.gaia.com/series/plant-medicine"}, {label:"Watch on Prime Video", url:"https://www.primevideo.com/detail/0T5CB230Q5F9WU6P03DTBUFBDF"}]};
-  const at = PROJECTS.findIndex(p => p.id === "dontcancel");
+  const at = PROJECTS.findIndex(p => p.id === "upcycle");
   PROJECTS.splice(at >= 0 ? at + 1 : PROJECTS.length, 0, pm);
 }
 
