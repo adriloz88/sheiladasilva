@@ -95,6 +95,24 @@ const linkBtn = p => p.link ? `<a class="btn ext-btn" href="${esc(p.link.url)}" 
 /* Fascinating Fails: role line */
 { const ff = PROJECTS.find(p => p.id === "fascinatingfails"); if (ff) ff.role = "Editor"; }
 
+/* split "YouTube Content" into Fuse Digital + YouTube Creators */
+{ const i = PROJECTS.findIndex(p => p.id === "youtube");
+  if (i >= 0) {
+    const yt0 = PROJECTS[i], vids = yt0.videos;
+    const strip = (v, pre) => ({...v, label: v.label.replace(pre, "")});
+    const fuse = {id:"fuse", cat:"digital", title:"Fuse Digital", kind:"Network YouTube", role:"Editor · 40+ videos",
+      thumb:"images/yt/bEWZe1n_eYA.jpg",
+      videos: vids.filter(v => v.label.startsWith("FUSE")).map(v => strip(v, "FUSE · ")),
+      facts:{Network:"Fuse", Formats:"ASMR, lie detector, reaction, interview, fashion"},
+      desc:["Entertainment built for retention on YouTube: 40+ videos for Fuse across series like Mind Massage, Lie Detector, Kids on Lyrics, Drip vs. Flex and Hype Market."]};
+    const creators = {id:"creators", cat:"digital", title:"YouTube Creators", kind:"Creator Content", role:"Editor · Chris Heria · Career Girls",
+      thumb:"images/yt/MM4eA9HJAV4.jpg",
+      videos: vids.filter(v => !v.label.startsWith("FUSE")),
+      facts:{Channels:"Chris Heria · Career Girls", Formats:"Fitness, vlog, educational"},
+      desc:["Fitness vlogs for Chris Heria, and 80+ educational videos for the Career Girls channel, some with my own motion graphics."]};
+    PROJECTS.splice(i, 1, fuse, creators);
+  } }
+
 /* recognition banner */
 const AWARDS = [
   {org:"Chelsea Film Festival", result:"Nominee", cat:"Best Short Film · 2025", work:"The Sleepless Club", sub:"Dir. Guillermo Arcaya", href:"scripted.html#sleepless"},
@@ -111,7 +129,7 @@ const AWARDS = [
   {org:"NAMIC Vision Awards", result:"Nominee", cat:"Television Programming", work:"Don't Cancel Me", sub:"Fuse", href:"unscripted.html#dontcancel"},
   {org:"Critics Choice Awards", result:"Nominee", cat:"Best Sports Show", work:"Like a Girl", sub:"Fuse", href:"unscripted.html#likeagirl"},
   {org:"Shorty Impact Awards", result:"Audience Honor", cat:"Gender Equality", work:"Like a Girl", sub:"Fuse", href:"unscripted.html#likeagirl"},
-  {org:"The Buzzies", result:"Nominee", cat:"Best Short Form Factual", work:"Fascinating Fails", sub:"PBS Terra", href:"social-media.html#fascinatingfails"},
+  {org:"The Buzzies", result:"Nominee", cat:"Best Short Form Factual", work:"Fascinating Fails", sub:"PBS Terra", href:"digital.html#fascinatingfails"},
   {org:"London International Monthly Film Festival", result:"Honorable Mention", cat:"Best Editing · February 2022", work:"Summer Fog", sub:"Christopher Kenji", href:"music.html#mv-5GbaPiJKkK8"},
   {org:"Tokyo International Monthly Film Festival", result:"Honorable Mention", cat:"Best Editing · 2022", work:"Summer Fog", sub:"Christopher Kenji", href:"music.html#mv-5GbaPiJKkK8"}
 ];
@@ -123,9 +141,9 @@ const CATS = [
   {id:"unscripted", page:"unscripted.html", name:"Unscripted TV",   unit:"shows", img:"images/likeagirl.jpg",
    short:"Docu-series, competition, cooking, talk and clip shows.",
    blurb:"Finding the story in hours of footage — building characters, comedic beats and emotional payoffs for docu-reality, competition and talk formats."},
-  {id:"digital",    page:"social-media.html", name:"Social Media", unit:"projects", img:"images/fascinatingfails.jpg",
-   short:"PBS Terra, YouTube, commercials, social, corporate and events.",
-   blurb:"Content built for retention: YouTube, social ads, commercials, corporate and event recaps, with motion graphics when the story needs it."},
+  {id:"digital",    page:"digital.html", name:"Digital & Social", unit:"projects", img:"images/fascinatingfails.jpg",
+   short:"Docuseries for PBS Terra and Live Nation, YouTube, brand and social.",
+   blurb:"Digital docuseries, network YouTube content and brand work, built for retention, with motion graphics when the story needs it."},
   {id:"music",      page:"music.html",      name:"Music Videos",    unit:"videos", img:"https://i.ytimg.com/vi/TUvKh-Y7gCA/maxresdefault.jpg",
    short:"Rock, pop and more.",
    blurb:"From performance pieces to narrative stories, cutting to the beat and beyond it — across rock, pop and more."}

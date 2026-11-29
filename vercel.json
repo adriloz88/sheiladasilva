@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/social-media.html", "destination": "/digital.html", "permanent": true },
+    { "source": "/social-media", "destination": "/digital.html", "permanent": true }
+  ]
+}
