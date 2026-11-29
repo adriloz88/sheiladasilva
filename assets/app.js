@@ -97,8 +97,8 @@ const AWARDS = [
   {org:"Shorty Impact Awards", result:"Finalist", cat:"Environment & Sustainability", work:"Upcycle Nation", sub:"Fuse", href:"unscripted.html#upcycle"},
   {org:"Imagen Awards", result:"Nominee", cat:"Best Variety or Reality Show · 2022", work:"Don't Cancel Me", sub:"Fuse", href:"unscripted.html#dontcancel"},
   {org:"NAMIC Vision Awards", result:"Nominee", cat:"Television Programming", work:"Don't Cancel Me", sub:"Fuse", href:"unscripted.html#dontcancel"},
-  {org:"Critics Choice Awards", result:"Nominee", cat:"Best Sports Show", work:"Like a Girl", href:"unscripted.html#likeagirl"},
-  {org:"Shorty Impact Awards", result:"Audience Honor", cat:"Gender Equality", work:"Like a Girl", href:"unscripted.html#likeagirl"},
+  {org:"Critics Choice Awards", result:"Nominee", cat:"Best Sports Show", work:"Like a Girl", sub:"Fuse", href:"unscripted.html#likeagirl"},
+  {org:"Shorty Impact Awards", result:"Audience Honor", cat:"Gender Equality", work:"Like a Girl", sub:"Fuse", href:"unscripted.html#likeagirl"},
   {org:"The Buzzies", result:"Nominee", cat:"Best Short Form Factual", work:"Fascinating Fails", sub:"PBS Terra", href:"social-media.html#fascinatingfails"},
   {org:"London International Monthly Film Festival", result:"Honorable Mention", cat:"Best Editing · February 2022", work:"Summer Fog", sub:"Christopher Kenji", href:"music.html#mv-5GbaPiJKkK8"},
   {org:"Tokyo International Monthly Film Festival", result:"Honorable Mention", cat:"Best Editing · 2022", work:"Summer Fog", sub:"Christopher Kenji", href:"music.html#mv-5GbaPiJKkK8"}
