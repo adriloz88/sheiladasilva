@@ -33,7 +33,7 @@ PROJECTS.forEach(p => p.videos.forEach(v => { if (typeof v.label !== "string") d
     r.awards = ["Montreal Independent Film Festival — Official Selection 2021", "Chicago Indie Film Awards — Official Selection 2021"];
   } }
 document.addEventListener("click", e => { const b = e.target.closest(".ext-btn"); if (b) document.querySelectorAll(".ext-btn").forEach(x => x.classList.add("clicked")); });
-const linkBtn = p => p.link ? `<a class="btn ext-btn" href="${esc(p.link.url)}" target="_blank" rel="noopener">${esc(p.link.label)} <span aria-hidden="true">↗</span></a>` : "";
+const linkBtn = p => (p.links || (p.link ? [p.link] : [])).map(l => `<a class="btn ext-btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <span aria-hidden="true">↗</span></a>`).join("");
 
 /* Like a Girl: role + clip names */
 { const g = PROJECTS.find(p => p.id === "likeagirl");
@@ -112,6 +112,18 @@ const linkBtn = p => p.link ? `<a class="btn ext-btn" href="${esc(p.link.url)}" 
       desc:["Fitness vlogs for Chris Heria, and 80+ educational videos for the Career Girls channel, some with my own motion graphics."]};
     PROJECTS.splice(i, 1, fuse, creators);
   } }
+
+/* Plant Medicine (Gaia) — last in Unscripted TV */
+if (!PROJECTS.some(p => p.id === "plantmedicine")) {
+  const pm = {id:"plantmedicine", cat:"unscripted", title:"Plant Medicine", kind:"Docuseries", role:"Assistant Editor",
+    thumb:"https://i.ytimg.com/vi/ANS8pStjTtg/hqdefault.jpg",
+    videos:[{type:"yt", id:"ANS8pStjTtg", label:"Plant Medicine"}],
+    facts:{Network:"Gaia · Prime Video", Format:"Docuseries", Season:"1 season · 6 episodes"},
+    desc:["Seven strangers head into the Costa Rican jungle to confront buried wounds through an ancient Amazonian ceremony, guided by experienced healers and clinical director Dr. Jeff McNairy. Will ceremony lead to rebirth?"],
+    links:[{label:"Watch on Gaia", url:"https://www.gaia.com/series/plant-medicine"}, {label:"Watch on Prime Video", url:"https://www.primevideo.com/detail/0T5CB230Q5F9WU6P03DTBUFBDF"}]};
+  const at = PROJECTS.findIndex(p => p.id === "dontcancel");
+  PROJECTS.splice(at >= 0 ? at + 1 : PROJECTS.length, 0, pm);
+}
 
 /* recognition banner */
 const AWARDS = [
@@ -367,7 +379,7 @@ if (cat) {
         ${(p.awards || []).length ? `<div class="awards">${p.awards.map(a => `<span>${esc(a)}</span>`).join("")}</div>` : ""}
         <dl class="facts">${Object.entries(p.facts || {}).filter(([k]) => k !== "Role").map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
         <div class="desc${d.length > 1 ? " clamp" : ""}">${d.map(x => `<p>${esc(x)}</p>`).join("")}${d.length > 1 ? `<button class="more">Read more</button>` : ""}</div>
-        <button class="btn btn-g" data-play="${esc(p.id)}"><svg viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z"/></svg>${p.videos.length > 1 ? `Watch ${p.videos.length} clips` : p.link ? "Watch trailer" : "Watch"}</button>${linkBtn(p)}
+        <div class="btn-row"><button class="btn btn-g" data-play="${esc(p.id)}"><svg viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z"/></svg>${p.videos.length > 1 ? `Watch ${p.videos.length} clips` : p.link ? "Watch trailer" : "Watch"}</button>${linkBtn(p)}</div>
       </div></article>`;
     }).join("");
     host.addEventListener("click", e => { const m = e.target.closest(".more"); if (m) { m.parentElement.classList.remove("clamp"); m.remove(); } });
