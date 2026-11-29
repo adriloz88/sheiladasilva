@@ -92,6 +92,9 @@ const linkBtn = p => p.link ? `<a class="btn ext-btn" href="${esc(p.link.url)}" 
     desc:["A Live Nation doc series about music's most devoted fans. This episode follows the passion of Guns N' Roses fans in Brazil."]};
   if (!PROJECTS.some(p => p.id === "fandemonium")) PROJECTS.splice(at >= 0 ? at + 1 : PROJECTS.length, 0, fan); }
 
+/* Fascinating Fails: role line */
+{ const ff = PROJECTS.find(p => p.id === "fascinatingfails"); if (ff) ff.role = "Editor"; }
+
 /* recognition banner */
 const AWARDS = [
   {org:"Chelsea Film Festival", result:"Nominee", cat:"Best Short Film · 2025", work:"The Sleepless Club", sub:"Dir. Guillermo Arcaya", href:"scripted.html#sleepless"},
