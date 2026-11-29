@@ -33,7 +33,7 @@ h2{font-weight:500;font-size:clamp(34px,4.6vw,54px);line-height:1.05;letter-spac
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid transparent;font-weight:500;font-size:15px;text-decoration:none;transition:background .25s,border-color .25s,color .25s}
 .btn-p{background:var(--purple);color:#fff}
-.btn-p:hover{background:var(--blue)}
+.btn-p:hover,.btn-p:active,.btn-p:focus-visible{background:var(--green);color:#0a0a0b}
 .btn-g{border-color:rgba(243,237,228,.3);background:none}
 .btn-g:hover{border-color:var(--ink)}
 .btn svg{width:12px;height:12px;fill:currentColor}
