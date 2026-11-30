@@ -100,7 +100,7 @@ const linkBtn = p => (p.links || (p.link ? [p.link] : [])).map(l => `<a class="b
   if (i >= 0) {
     const yt0 = PROJECTS[i], vids = yt0.videos;
     const strip = (v, pre) => ({...v, label: v.label.replace(pre, "")});
-    const fuse = {id:"fuse", cat:"digital", title:"Fuse Digital", kind:"Network YouTube", role:"Editor · 40+ videos",
+    const fuse = {id:"fuse", cat:"digital", title:"Fuse Digital", kind:"Network YouTube", role:"Editor",
       thumb:"images/yt/bEWZe1n_eYA.jpg",
       videos: vids.filter(v => v.label.startsWith("FUSE")).map(v => strip(v, "FUSE · ")),
       facts:{Network:"Fuse", Formats:"ASMR, lie detector, reaction, interview, fashion"},
