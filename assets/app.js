@@ -136,6 +136,17 @@ if (!PROJECTS.some(p => p.id === "plantmedicine")) {
 { const pm = PROJECTS.find(p => p.id === "plantmedicine");
   if (pm) pm.facts = {Network: "Gaia · Prime Video", Season: "Season 1 · 6 episodes", Format: "Docuseries"}; }
 
+/* "Watch on Fuse+" buttons */
+[["likeagirl", "https://www.fuse.tv/shows/like-a-girl/pNvIy3y5"],
+ ["upcycle", "https://www.fuse.tv/shows/upcycle-nation/xmTMdDZA"],
+ ["scratch", "https://www.fuse.tv/shows/made-from-scratch/y3fdbCWJ"],
+ ["sexsells", "https://www.fuse.tv/shows/sex-sells/jiDhhnTn"],
+ ["dontcancel", "https://www.fuse.tv/shows/don-t-cancel-me-with-amara-la-negra/JnHOHPNc"],
+ ["wntta", "https://www.fuse.tv/shows/we-need-to-talk-about-america/cMvVCRmh"]].forEach(([id, url]) => {
+  const p = PROJECTS.find(x => x.id === id);
+  if (p) p.links = [{label: "Watch on Fuse+", url}];
+});
+
 /* recognition banner */
 const AWARDS = [
   {org:"Chelsea Film Festival", result:"Nominee", cat:"Best Short Film · 2025", work:"The Sleepless Club", sub:"Dir. Guillermo Arcaya", href:"scripted.html#sleepless"},
