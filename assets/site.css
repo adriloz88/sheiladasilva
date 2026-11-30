@@ -99,8 +99,8 @@ nav.solid,body.inner nav{background:rgba(10,10,11,.86);backdrop-filter:blur(14px
 .doors-sec{padding:clamp(80px,10vw,128px) 0}
 .doors-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .doors-head p{color:var(--mute);margin:0;max-width:38ch}
-.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px}
-.door{position:relative;aspect-ratio:3/4.2;border-radius:var(--r);overflow:hidden;text-decoration:none;isolation:isolate;background:linear-gradient(160deg,rgba(157,0,255,.4),rgba(0,0,255,.35)),#15151a}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:44px}
+.door{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;text-decoration:none;isolation:isolate;background:linear-gradient(160deg,rgba(157,0,255,.4),rgba(0,0,255,.35)),#15151a}
 .door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.85) brightness(.8)}
 .door::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,11,.1) 30%,rgba(10,10,11,.92))}
 .door:hover img{transform:scale(1.06);filter:saturate(1) brightness(.95)}
@@ -110,7 +110,7 @@ nav.solid,body.inner nav{background:rgba(10,10,11,.86);backdrop-filter:blur(14px
 .door small{display:block;color:#cfc8be;font-size:13.5px;line-height:1.45}
 .door .arrow{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(243,237,228,.35);display:grid;place-items:center;transition:background .3s,border-color .3s}
 .door:hover .arrow{background:var(--purple);border-color:var(--purple)}
-@media(max-width:980px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.door{aspect-ratio:4/4.4}}
+@media(max-width:980px){.door{aspect-ratio:16/10}}
 @media(max-width:480px){.doors{grid-template-columns:minmax(0,1fr)}.door{aspect-ratio:16/12}}
 
 /* worked with: client logos */
