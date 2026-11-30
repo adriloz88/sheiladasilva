@@ -125,6 +125,17 @@ if (!PROJECTS.some(p => p.id === "plantmedicine")) {
   PROJECTS.splice(at >= 0 ? at + 1 : PROJECTS.length, 0, pm);
 }
 
+/* Unscripted TV: Network + Season as details; role line shows only the role */
+[["likeagirl", "Editor", "Seasons 1 & 2"], ["upcycle", "Editor", "Season 1"], ["scratch", "Editor", "Seasons 3, 4 & 6"],
+ ["wntta", "Co-editor", "Seasons 1 & 2"], ["sexsells", "Editor", "Seasons 2 & 3"], ["dontcancel", "Editor", "Season 1"]].forEach(([id, role, season]) => {
+  const p = PROJECTS.find(x => x.id === id); if (!p) return;
+  const {Role, Network, Season, ...rest} = p.facts || {};
+  p.role = role;
+  p.facts = {Network: "Fuse", Season: season, ...rest};
+});
+{ const pm = PROJECTS.find(p => p.id === "plantmedicine");
+  if (pm) pm.facts = {Network: "Gaia · Prime Video", Season: "Season 1 · 6 episodes", Format: "Docuseries"}; }
+
 /* recognition banner */
 const AWARDS = [
   {org:"Chelsea Film Festival", result:"Nominee", cat:"Best Short Film · 2025", work:"The Sleepless Club", sub:"Dir. Guillermo Arcaya", href:"scripted.html#sleepless"},
