@@ -156,7 +156,7 @@ const CATS = [
   {id:"digital",    page:"digital.html", name:"Digital & Social", unit:"projects", img:"images/fascinatingfails.jpg",
    short:"Docuseries for PBS Terra and Live Nation, YouTube, brand and social.",
    blurb:"Digital docuseries, network YouTube content and brand work, built for retention, with motion graphics when the story needs it."},
-  {id:"music",      page:"music.html",      name:"Music Videos",    unit:"videos", img:"https://i.ytimg.com/vi/TUvKh-Y7gCA/maxresdefault.jpg",
+  {id:"music",      page:"music.html",      name:"Music Videos",    unit:"videos", img:"https://i.ytimg.com/vi/5GbaPiJKkK8/maxresdefault.jpg", fallback:"https://i.ytimg.com/vi/5GbaPiJKkK8/hqdefault.jpg",
    short:"Rock, pop and more.",
    blurb:"From performance pieces to narrative stories, cutting to the beat and beyond it — across rock, pop and more."}
 ];
@@ -294,7 +294,7 @@ if (page === "home") {
     if (d && /^(ready|play|playProgress|timeupdate)$/.test(d.event)) $(".hero-bg").classList.add("live");
   });
   $("#doors").innerHTML = CATS.map((c, i) => `<a class="door rise" href="${c.page}">
-    ${img(c.img)}
+    ${c.fallback ? `<img src="${esc(c.img)}" alt="" loading="lazy" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src='${esc(c.fallback)}'}">` : img(c.img)}
     <span class="arrow" aria-hidden="true">→</span>
     <span class="in"><span class="n">${pad(i + 1)} · ${pad(byCat(c.id).length)} ${c.unit}</span><b>${esc(c.name)}</b><small>${esc(c.short)}</small></span></a>`).join("");
 }
