@@ -105,7 +105,7 @@ const linkBtn = p => (p.links || (p.link ? [p.link] : [])).map(l => `<a class="b
       videos: vids.filter(v => v.label.startsWith("FUSE")).map(v => strip(v, "FUSE · ")),
       facts:{Network:"Fuse", Formats:"ASMR, lie detector, reaction, interview, fashion"},
       desc:["Entertainment built for retention on YouTube: 40+ videos for Fuse across series like Mind Massage, Lie Detector, Kids on Lyrics, Drip vs. Flex and Hype Market."]};
-    const creators = {id:"creators", cat:"digital", title:"YouTube Creators", kind:"Creator Content", role:"Editor · Chris Heria · Career Girls",
+    const creators = {id:"creators", cat:"digital", title:"YouTube Creators", kind:"Creator Content", role:"Editor",
       thumb:"images/yt/MM4eA9HJAV4.jpg",
       videos: vids.filter(v => !v.label.startsWith("FUSE")),
       facts:{Channels:"Chris Heria · Career Girls", Formats:"Fitness, vlog, educational"},
