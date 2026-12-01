@@ -39,6 +39,7 @@ const linkBtn = p => (p.links || (p.link ? [p.link] : [])).map(l => `<a class="b
 { const g = PROJECTS.find(p => p.id === "likeagirl");
   if (g) {
     g.role = "Editor · Seasons 1 & 2";
+    g.kind = "Sports Docuseries";
     if (g.facts && g.facts.Role) g.facts.Role = "Editor, Seasons 1 & 2";
     ["Ep 1 · April Ross (Interview)", "Ep 1 · April Ross (Activity)", "Ep 6 · Angel McCoughtry (Interview)", "Ep 6 · Angel McCoughtry (Activity)", "Ep 3 · CeCé Telfer (Interview)", "Ep 3 · CeCé Telfer (Activity)"]
       .forEach((t, i) => { if (g.videos[i]) g.videos[i].label = t; });
@@ -173,7 +174,7 @@ const CATS = [
    short:"Short and feature films, trailers and post supervision.",
    blurb:"Short and feature films where performance, tension and rhythm carry the story. Also trailers, VFX editing and post supervision."},
   {id:"unscripted", page:"unscripted.html", name:"Unscripted TV",   unit:"shows", img:"images/likeagirl.jpg",
-   short:"Docu-series, competition, cooking, talk and clip shows.",
+   short:"Docuseries, competition, cooking, talk and clip shows.",
    blurb:"Finding the story in hours of footage. Building characters, comedic beats and emotional payoffs for docuseries, competition and talk formats."},
   {id:"digital",    page:"digital.html", name:"Digital & Social", unit:"projects", img:"images/fascinatingfails.jpg",
    short:"Docuseries for PBS Terra and Live Nation, YouTube, brand and social.",
