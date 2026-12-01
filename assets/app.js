@@ -174,7 +174,7 @@ const CATS = [
    blurb:"Short and feature films where performance, tension and rhythm carry the story. Also trailers, VFX editing and post supervision."},
   {id:"unscripted", page:"unscripted.html", name:"Unscripted TV",   unit:"shows", img:"images/likeagirl.jpg",
    short:"Docu-series, competition, cooking, talk and clip shows.",
-   blurb:"Finding the story in hours of footage — building characters, comedic beats and emotional payoffs for docu-reality, competition and talk formats."},
+   blurb:"Finding the story in hours of footage. Building characters, comedic beats and emotional payoffs for docuseries, competition and talk formats."},
   {id:"digital",    page:"digital.html", name:"Digital & Social", unit:"projects", img:"images/fascinatingfails.jpg",
    short:"Docuseries for PBS Terra and Live Nation, YouTube, brand and social.",
    blurb:"Digital docuseries, network YouTube content and brand work, built for retention, with motion graphics when the story needs it."},
