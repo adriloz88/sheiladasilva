@@ -149,13 +149,13 @@ if (!PROJECTS.some(p => p.id === "plantmedicine")) {
 
 /* recognition banner */
 const AWARDS = [
-  {org:"Chelsea Film Festival", result:"Nominee", cat:"Best Short Film · 2025", work:"The Sleepless Club", sub:"Dir. Guillermo Arcaya", href:"scripted.html#sleepless"},
-  {org:"Global Film Festival Awards", result:"Winner", cat:"Los Angeles", work:"Fish Out of Water", sub:"Dir. Chunyu Bao", href:"scripted.html#fish"},
-  {org:"Best Shorts Competition", result:"Award of Merit", cat:"Short Film", work:"Fish Out of Water", sub:"Dir. Chunyu Bao", href:"scripted.html#fish"},
-  {org:"IndieFEST Film Awards", result:"Award of Merit", cat:"Short Film", work:"Fish Out of Water", sub:"Dir. Chunyu Bao", href:"scripted.html#fish"},
-  {org:"48 Independent Short Film Festival", result:"Winner", cat:"Best Actor · 2018", work:"Fish Out of Water", sub:"Dir. Chunyu Bao", href:"scripted.html#fish"},
-  {org:"Montreal Independent Film Festival", result:"Official Selection", cat:"2021", work:"Restoration, Inc.", sub:"Dir. Bolaji Tijani-Qudus", href:"scripted.html#restoration"},
-  {org:"Chicago Indie Film Awards", result:"Official Selection", cat:"2021", work:"Restoration, Inc.", sub:"Dir. Bolaji Tijani-Qudus", href:"scripted.html#restoration"},
+  {org:"Chelsea Film Festival", result:"Nominee", cat:"Best Short Film · 2025", work:"The Sleepless Club", sub:"Dir. Guillermo Arcaya", href:"narrative.html#sleepless"},
+  {org:"Global Film Festival Awards", result:"Winner", cat:"Los Angeles", work:"Fish Out of Water", sub:"Dir. Chunyu Bao", href:"narrative.html#fish"},
+  {org:"Best Shorts Competition", result:"Award of Merit", cat:"Short Film", work:"Fish Out of Water", sub:"Dir. Chunyu Bao", href:"narrative.html#fish"},
+  {org:"IndieFEST Film Awards", result:"Award of Merit", cat:"Short Film", work:"Fish Out of Water", sub:"Dir. Chunyu Bao", href:"narrative.html#fish"},
+  {org:"48 Independent Short Film Festival", result:"Winner", cat:"Best Actor · 2018", work:"Fish Out of Water", sub:"Dir. Chunyu Bao", href:"narrative.html#fish"},
+  {org:"Montreal Independent Film Festival", result:"Official Selection", cat:"2021", work:"Restoration, Inc.", sub:"Dir. Bolaji Tijani-Qudus", href:"narrative.html#restoration"},
+  {org:"Chicago Indie Film Awards", result:"Official Selection", cat:"2021", work:"Restoration, Inc.", sub:"Dir. Bolaji Tijani-Qudus", href:"narrative.html#restoration"},
   {org:"Gracie Awards", result:"Honorable Mention", cat:"Non-Fiction Entertainment · 2024", work:"Sex Sells", sub:"Fuse", href:"unscripted.html#sexsells"},
   {org:"Anthem Awards", result:"Honoree", cat:"Sustainability, Environment & Climate · 2024", work:"Upcycle Nation", sub:"Fuse", href:"unscripted.html#upcycle"},
   {org:"Shorty Impact Awards", result:"Finalist", cat:"Environment & Sustainability", work:"Upcycle Nation", sub:"Fuse", href:"unscripted.html#upcycle"},
@@ -169,7 +169,7 @@ const AWARDS = [
 ];
 
 const CATS = [
-  {id:"scripted",   page:"scripted.html",   name:"Scripted",        unit:"projects", img:"images/sleepless.jpg",
+  {id:"scripted",   page:"narrative.html",  name:"Narrative",        unit:"projects", img:"images/sleepless.jpg",
    short:"Short and feature films, trailers and post supervision.",
    blurb:"Short and feature films where performance, tension and rhythm carry the story. Also trailers, VFX editing and post supervision."},
   {id:"unscripted", page:"unscripted.html", name:"Unscripted TV",   unit:"shows", img:"images/likeagirl.jpg",
@@ -235,7 +235,7 @@ document.querySelectorAll('.links>a, .mmenu>a').forEach(a => a.addEventListener(
   if (/#(about|contact)$/.test(a.getAttribute("href") || "")) a.classList.add("on");
 }));
 addEventListener("hashchange", markSection); markSection();
-if (CATS && page && page !== "home") document.querySelectorAll('.mmenu>a[href="scripted.html"]').forEach(a => a.classList.add("on"));
+if (CATS && page && page !== "home") document.querySelectorAll('.mmenu>a[href="narrative.html"]').forEach(a => a.classList.add("on"));
 
 /* menu counts + current page */
 document.querySelectorAll("[data-count]").forEach(el => el.textContent = pad(byCat(el.dataset.count).length));
