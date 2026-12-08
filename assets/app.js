@@ -306,7 +306,15 @@ const openPlayer = (p, i = 0) => {
   load(i, true);
   $("#lbClose").focus();
 };
-const closePlayer = () => { lb.classList.remove("open"); screen.innerHTML = ""; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); };
+const closePlayer = () => {
+  lb.classList.remove("open"); screen.innerHTML = ""; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus();
+  /* after a shared #watch- link, closing leaves the visitor on the page at that project */
+  if (/^#watch-/.test(location.hash)) {
+    const id = location.hash.slice(7);
+    history.replaceState(null, "", location.pathname + "#" + id);
+    const row = document.getElementById(id); if (row) row.scrollIntoView({block:"center"});
+  }
+};
 strip.addEventListener("click", e => { const b = e.target.closest("button"); if (b) load(+b.dataset.i, true); });
 $("#lbPrev").addEventListener("click", () => load((idx - 1 + cur.videos.length) % cur.videos.length, true));
 $("#lbNext").addEventListener("click", () => load((idx + 1) % cur.videos.length, true));
@@ -459,6 +467,15 @@ if (form) form.addEventListener("submit", async e => {
 });
 
 $("#yr").textContent = new Date().getFullYear();
+
+/* ---- shareable links: page.html#watch-<project id> opens that project's player ---- */
+const openFromHash = () => {
+  const m = location.hash.match(/^#watch-([\w-]+)$/); if (!m) return;
+  const p = PROJECTS.find(x => x.id === m[1]); if (!p) return;
+  const row = document.getElementById(p.id); if (row) row.scrollIntoView({block:"center"});
+  openPlayer(p);
+};
+openFromHash(); addEventListener("hashchange", openFromHash);
 
 /* ---- gentle reveal on scroll ---- */
 const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), {rootMargin:"0px 0px -8% 0px"});

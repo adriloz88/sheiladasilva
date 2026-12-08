@@ -19,6 +19,16 @@
       "source": "/scripted",
       "destination": "/narrative.html",
       "permanent": true
+    },
+    {
+      "source": "/podcasts",
+      "destination": "/digital.html#watch-podcasts",
+      "permanent": false
+    },
+    {
+      "source": "/podcast",
+      "destination": "/digital.html#watch-podcasts",
+      "permanent": false
     }
   ]
 }
