@@ -155,7 +155,7 @@ if (!PROJECTS.some(p => p.id === "podcasts")) {
     videos:[{type:"yt", id:"29DUcrlwfXQ", label:"Ep 6 · Dannie Herzberg, President @ Baseten"},
             {type:"yt", id:"kOVX0_doEfg", label:"Ep 4 · Chloe Mark, SVP of Operations and People @ Decagon"}],
     facts:{Show:"Good Company", Channel:"Conviction", Format:"Video podcast · Interview"},
-    desc:["Good Company, a video podcast from Conviction featuring conversations with leaders at fast-growing AI companies. I cut long-form interviews into tight, engaging episodes."]};
+    desc:["Good Company, a video podcast from Conviction featuring conversations with leaders at fast-growing AI companies. I cut long-form interviews into tight, engaging episodes, plus short clips for YouTube Shorts, Instagram Reels and other social platforms."]};
   const at = PROJECTS.findIndex(p => p.id === "events");
   PROJECTS.splice(at >= 0 ? at : PROJECTS.length, 0, pod);
 }
