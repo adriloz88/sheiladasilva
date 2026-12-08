@@ -148,6 +148,18 @@ if (!PROJECTS.some(p => p.id === "plantmedicine")) {
   if (p) p.links = [{label: "Watch on Fuse+", url}];
 });
 
+/* Podcasts — before Event Recaps */
+if (!PROJECTS.some(p => p.id === "podcasts")) {
+  const pod = {id:"podcasts", cat:"digital", title:"Podcasts", kind:"Video Podcast", role:"Editor",
+    thumb:"https://i.ytimg.com/vi/29DUcrlwfXQ/hqdefault.jpg",
+    videos:[{type:"yt", id:"29DUcrlwfXQ", label:"Ep 6 · Dannie Herzberg, President @ Baseten"},
+            {type:"yt", id:"kOVX0_doEfg", label:"Ep 4 · Chloe Mark, SVP of Operations and People @ Decagon"}],
+    facts:{Show:"Good Company", Channel:"Conviction", Format:"Video podcast · Interview"},
+    desc:["Good Company, a video podcast from Conviction featuring conversations with leaders at fast-growing AI companies. I cut long-form interviews into tight, engaging episodes."]};
+  const at = PROJECTS.findIndex(p => p.id === "events");
+  PROJECTS.splice(at >= 0 ? at : PROJECTS.length, 0, pod);
+}
+
 /* recognition banner */
 const AWARDS = [
   {org:"Chelsea Film Festival", result:"Nominee", cat:"Best Short Film · 2025", work:"The Sleepless Club", sub:"Dir. Guillermo Arcaya", href:"narrative.html#sleepless"},
